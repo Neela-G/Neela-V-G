@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+<h1>WELCOME TO JAVASCRIPT</h1>
+
+<button type="button"
+onclick="document.getElementById('datetime').innerHTML = Date()">
+Click ME TO DISPLAY DATE AND TIME
+</button>
+
+<p id="datetime"></p>
+
+<button onclick="document.getElementById('myImage').src='https://www.w3schools.com/js/pic_bulbon.gif'">
+Turn ON the lights
+</button>
+
+<img id="myImage"
+src="https://www.w3schools.com/js/pic_bulboff.gif"
+alt="bulb">
+
+<button onclick="document.getElementById('myImage').src='https://www.w3schools.com/js/pic_bulboff.gif'">
+Turn OFF the lights
+</button>
+
+<script>
+    let cartTotal = 0;
+    
+    const buttons = document.querySelectorAll(".product-card button");
+    const cartItems = document.getElementById("cart-items");
+    const totalDisplay = document.getElementById("cart-total");
+    
+    buttons.forEach(button => {
+      button.addEventListener("click", function() {
+        
+        const card = this.parentElement;
+        const name = card.querySelector("h3").innerText;
+        const priceText = card.querySelector("p").innerText;
+        const price = parseInt(priceText.replace("₹", ""));
+        const imgSrc = card.querySelector("img").src;
+    
+        addToCart(name, price, imgSrc);
+      });
+    });
+    
+    function addToCart(name, price, imgSrc) {
+    
+      const row = document.createElement("tr");
+    
+      row.innerHTML = `
+        <td><img src="${imgSrc}" width="60"></td>
+        <td>${name}</td>
+        <td>₹${price}</td>
+        <td>1</td>
+        <td><button class="remove-btn">Remove</button></td>
+      `;
+    
+      cartItems.appendChild(row);
+    
+      cartTotal += price;
+      totalDisplay.innerText = cartTotal;
+    
+      row.querySelector(".remove-btn").addEventListener("click", function() {
+        cartTotal -= price;
+        totalDisplay.innerText = cartTotal;
+        row.remove();
+      });
+    }
+    
+    </script>
+    
+
+
+</body>
+</html>
